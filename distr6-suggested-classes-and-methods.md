@@ -35,6 +35,8 @@
       * Laplace <br>
       * Levy <br>
       * VonMises <br>
+      * Bi-weight (quartic) <br>
+      * Epanechnikov <br>
     * UniVarDiscreteDistribution <br>
       * Bernoulli <br>
       * BetaBinomial <br>
@@ -104,9 +106,15 @@
 
 #### Distribution Methods <br>
 * pdf(x) – Evalutes probability density/mass function at x. Should have an S3 dispatch ‘d’.<br>
+* logpdf(x) – Evalutes probability density/mass function at x. Should have an S3 dispatch ‘d’.<br>
 * cdf(x) – Evaluates cumulative density function at x. Should have an S3 dispatch ‘p’.<br>
-* quantile(x) – Evaluates inverse cdf at x. Should have an S3 dispatch ‘q’.<br>
-* rand(n) – Generates n samples from distribution. Should have an S3 dispatch ‘r’. <br>
+* logcdf(x) - Evaluates log cdf at x. <br>
+* ccdf(x) - Evaluates complementary cdf at x. <br>
+* logccdf(x) - Evaluates log complementary cdf at x. <br>
+* Invlogcdf(x) - Evaluates inverse of log cdf at x. <br>
+* quantile(x) – Evaluates inverse cdf at x.<br>
+* cquantile(x) - Evaluates complementary quantile at x. <br>
+* rand(n) – Generates n samples from distribution. <br>
 * survival(x) – Evaluates survival function at x.<br>
 * hazard(x) – Evaluates hazard function at x<br>
 * cumhazard(x) – Evaluates cumulative hazard at x<br>
@@ -134,11 +142,15 @@
 * mad()  – Computes the median absolute deviation<br>
 * sd()  – Computes the standard deviation<br>
 * skewness()  – Computes the skewness<br>
-* kurtosis()  – Computes the kurtosis<br>
+* kurtosis(excess=TRUE)  – Computes the (excess) kurtosis<br>
+* isplatykurtic() - Is excess kurtosis < 0 <br>
+* ismesokurtic() - Is excess kurtosis == 0 <br>
+* isleptokurtic() - Is excess kurtosis > 0 <br>
 * modes() – Gets all modes if applicable<br>
 * mode() – Gets first mode<br>
 * scale() – Centres and scales distribution to expectation 0 and variance 1<br>
 * entropy(base=2) – Computes entropy of distribution with given base<br>
+* loglikelihood(matrix)	
 
 #### Distance Measures <br>
 * CvMDist(Distribution, Distribution) – Computes the Cramer-von Mises distance between two distributions (dispatch method depends on if distributions are AbsCont or Discrete)<br>
@@ -153,7 +165,7 @@
 * new() – Initizalize method for distribution, will depend on the distribution but arguments should only be values for distribution parameters<br>
 * print() – Print method for distribution<br>
 * strprint() – Creates a string that is passed into print. Required for View methods and passing into data-frame type objects<br>
-* liesInSupport(x) – Tests if x lies in support of distribution object<br><br><br>
+* liesInSupport(x) – Tests if x lies in support of distribution object<br>
 * MixtureModel(distributions,…,priors) – Creates a mixture model from given distributions and prior probabilities (uniform if priors not given). Mixture models additionally have getters for the distributions and priors.<br>
 * ConditionalModel(distribution) – Creates a conditional model from given distributions<br>
 * Estimate(distribution, method, parameter) – Inference for given parameter via given method<br><br><br>
