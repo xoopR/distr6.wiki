@@ -105,25 +105,19 @@
 * getLattice() – Gets lattice from traits<br>
 
 #### Distribution Methods <br>
-* pdf(x) – Evalutes probability density/mass function at x. Should have an S3 dispatch ‘d’.<br>
-* logpdf(x) – Evalutes probability density/mass function at x. Should have an S3 dispatch ‘d’.<br>
-* cdf(x) – Evaluates cumulative density function at x. Should have an S3 dispatch ‘p’.<br>
-* logcdf(x) - Evaluates log cdf at x. <br>
-* ccdf(x) - Evaluates complementary cdf at x. <br>
-* logccdf(x) - Evaluates log complementary cdf at x. <br>
-* Invlogcdf(x) - Evaluates inverse of log cdf at x. <br>
-* quantile(x) – Evaluates inverse cdf at x.<br>
-* cquantile(x) - Evaluates complementary quantile at x. <br>
+* pdf(x, log) – Evalutes probability density/mass function at x. Log pdf if log = TRUE.<br>
+* cdf(x, lower.tail, log) – Evaluates cumulative density function at x. If lower.tail = FALSE then this is survival function. Log cdf if log = TRUE. <br>
+* survival(x) = cdf(x, lower.tail = FALSE, log = FALSE). <br>
+* quantile(x, lower.tail, log) – Evaluates inverse cdf at x.<br>
 * rand(n) – Generates n samples from distribution. <br>
-* survival(x) – Evaluates survival function at x.<br>
-* hazard(x) – Evaluates hazard function at x<br>
-* cumhazard(x) – Evaluates cumulative hazard at x<br>
+* hazard(x) = pdf(x)/survival(x). <br>
+* cumhazard(x) = -log(survival(x)) = -cdf(lower.tail = FALSE, log = TRUE).<br>
 * mgf(x) – Evaluates moment generating function<br>
 * cf(x) – Evaluates characteristic function of distribution<br>
 * pgf(x) – Evaluates probability generating function of distribution<br>
-* Fisher(Distribution) – Evaluates fisher info of distribution<br>
-* m1df(Distribution, upper) – Computes first moments clipped at upper<br>
-* m2df(Distribution, upper) – Computes second moments clipped at upper<br>
+* Fisher() – Evaluates fisher info of distribution<br>
+* m1df(upper) – Computes first moments clipped at upper<br>
+* m2df(upper) – Computes second moments clipped at upper<br>
 
 #### Distribution editing(?) methods <br>
 * truncate(lower, upper) – Truncates support between limits. Returns wrapped distribution with property ‘truncated’ so to avoid statistics that cannot be computed (mean, mode, var, std, entropy)<br>
