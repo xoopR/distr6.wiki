@@ -124,7 +124,7 @@
 * .Q2P() – Generates quantile method from distribution<br>
 * setParams(list) – Sets parameter set, used only when initializing.<br><br>
 
-###S3 Dispatch Methods<br>
+### S3 Dispatch Methods<br>
 * Operators – Adding, convolution etc of RVs/distributions<br>
 * max(Distribution) – Gets maximum of support<br>
 * min(Distribution) – Gets minimum of support<br>
