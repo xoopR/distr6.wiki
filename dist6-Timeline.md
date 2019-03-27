@@ -1,7 +1,5 @@
 The below is a rough timeline for the distr6 version 1 release. All dates are targets.
 
- Design documentation
-
  1. - [ ] 1st April: User-interaction sketches
  2. - [x] 1st April: Draw up a list of high-priority distributions to implement based on:
     * distr
