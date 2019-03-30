@@ -1,6 +1,6 @@
-# User Interaction Sketches/Use-Cases
+In this page we look at different ways in which a user may interact and use distr6. These are ordered by increasing complexity and the final two link to other projects that will involve distr6.
 
-***
+Any ideas or suggestions are welcome.
 
 For each of these we will use R6 notation for OOP method calls and S3 notation for dispatch, for example to calculate the mean from a Binomial distribution:
 ````R
