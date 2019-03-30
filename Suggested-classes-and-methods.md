@@ -6,6 +6,8 @@ As there are no consistent naming conventions in R we use a mixture of conventio
 1. lowercase_separated_by_underscores for constants
 1. .lowercase_separated_by_underscores, prefixed with period, for private constants
 
+Implemented distributions are sub-classes of their respective distribution-type. See the Distributions project for a full list.
+
 ## Classes
 * Distribution
   * UnivariateDistribution
