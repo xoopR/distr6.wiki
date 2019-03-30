@@ -1,4 +1,4 @@
-As there are no consistent naming conventions in R we use a mixture of convention used in Python, Java and common practices in R. Which should be familiar to R users:
+As there are no consistent naming conventions in R we use the following:
 
 1. UpperCamelCase for class names
 1. lowerCamelCase for methods and variables
