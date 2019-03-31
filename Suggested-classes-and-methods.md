@@ -102,6 +102,7 @@ Implemented distributions are sub-classes of their respective distribution-type.
 * scale() – Centres and scales distribution to expectation 0 and variance 1
 * entropy(base=2) – Computes entropy of distribution with given base
 * loglikelihood(matrix)	
+* integrate(lower,upper) - Not straightforward exactly how to implement this and what signature it should take
 
 #### Distance Measures 
 * cvmDist(Distribution, Distribution) – Computes the Cramer-von Mises distance between two distributions (dispatch method depends on if distributions are AbsCont or Discrete)
