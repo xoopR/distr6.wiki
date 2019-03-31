@@ -77,6 +77,7 @@ Implemented distributions are sub-classes of their respective distribution-type.
 
 #### Distribution editing(?) methods 
 * truncate(lower, upper) – Truncates support between limits. Returns wrapped distribution with property ‘truncated’ so to avoid statistics that cannot be computed (mean, mode, var, std, entropy)
+* huberize(lower, upper) – Huberizes support between limits. Returns wrapped distribution with property ‘huberized’ so to avoid statistics that cannot be computed (mean, mode, var, std, entropy)(?)
 * decompose() – Decomposes distribution into positive and negative parts
 
 #### Statistical Methods 
