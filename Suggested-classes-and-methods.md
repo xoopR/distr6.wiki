@@ -12,24 +12,28 @@ Implemented distributions are sub-classes of their respective distribution-type.
 * Distribution
   * UnivariateDistribution
     * UnivarContinuousDistribution
+      * TruncatedUnivarContinuousDistribution
     * UnivarDiscreteDistribution
-    * UnivarMixingDistribution
+      * TruncatedUnivarDiscreteDistribution
     * UnivarLebDecDistribution (?)
   * MultivariateDistribution 
     * MultivarContinuousDistribution 
+      * TruncatedMultivarContinuousDistribution
     * MultivarDiscreteDistribution
-    * MultivarMixingDistribution 
+      * TruncatedMultivarDiscreteDistribution
     * MultivarLebDecDistribution 
   * MatrixvariateDistribution 
     * MatrixvarContinuousDistribution 
+      * TruncatedMatrixvarContinuousDistribution
     * MatrixvarDiscreteDistribution
-    * MatrixvarMixingDistribution 
+      * TruncatedMatrixvarDiscreteDistribution
     * MatrixvarLebDecDistribution 
   * ConditionalDistribution 
     * CondContinuousDistribution 
     * CondDiscreteDistribution 
-    * CondMixingDistribution 
     * CondLebDecDistribution 
+  * MixtureDistribution
+    * HuberizedDistribution
 
 ## R6 Variables
 
