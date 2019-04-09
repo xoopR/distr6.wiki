@@ -1,0 +1,5 @@
+distr6 is a unified and clean interface to organise the hundreds of probability distributions implemented in R into one R6 object oriented package.
+
+distr6 extends the work of Peter Ruckdeschel, Matthias Kohl et al. who created the first object oriented interface for distributions using S4. Their distr package is currently the gold-standard in R for object-oriented distribution handling. Using R6 we aim to take this even further and to create a scalable interface that can continue to grow with the community.
+
+Our short-term aims are to implement all distributions in the R stats package as well as some other commonly utilised distributions. We also allow for user-defined probability distributions/families via multiple inheritance. Building the package from the ground up and making use of tried and tested design patterns, distr6 aims to be the only package needed for probability distributions in R.
