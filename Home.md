@@ -8,5 +8,5 @@ distr6: An R6 upgrade to the distr family of packages
     1. [User Interaction Sketches](https://github.com/RaphaelS1/distr6/wiki/User-Interaction-Sketches)
     1. [Suggested Classes and Methods](https://github.com/RaphaelS1/distr6/wiki/Suggested-classes-and-methods)
     1. [Open Design Questions](https://github.com/RaphaelS1/distr6/projects/1)
-    1. [UML Diagram](https://github.com/RaphaelS1/distr6/wiki/UML-Diagram)
+    1. [UML Diagram](https://raw.githubusercontent.com/wiki/RaphaelS1/distr6/images/uml.png?token=AYc8Ji1AwOblxYpKtD-eX0qyLFgXaPRDks5ctlexwA%3D%3D)
 
