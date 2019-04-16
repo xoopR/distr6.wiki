@@ -13,6 +13,7 @@ The below is a rough timeline for the distr6 version 1 release. All dates are ta
 1. - [ ] 1st May: Final UML diagrams and documentation, publish to Wiki.
 1. - [ ] 1st May: Final user sketches and pre-implementation design documentation
 1. - [ ] 13th May: Fully implement and test Binomial and Normal distributions
+1. - [ ] 1st June: Scripts for auto bug-testing implemented distributions
 1. - [ ] 1st July: Implement planned univariate, multivariate and matrixvariate distributions
 1. - [ ] 1st August: Add functionality for truncated distributions
 1. - [ ] 1st August: Add functionality for conditional distributions
