@@ -8,33 +8,32 @@ As there are no consistent naming conventions in R we use the following:
 
 Implemented distributions are sub-classes of their respective distribution-type. See the Distributions project for a full list.
 
-## Classes
-* Distribution
-  * UnivariateDistribution
-    * UnivarContinuousDistribution
-      * TruncatedUnivarContinuousDistribution
-    * UnivarDiscreteDistribution
-      * TruncatedUnivarDiscreteDistribution
-    * UnivarLebDecDistribution (?)
-  * MultivariateDistribution 
-    * MultivarContinuousDistribution 
-      * TruncatedMultivarContinuousDistribution
-    * MultivarDiscreteDistribution
-      * TruncatedMultivarDiscreteDistribution
-    * MultivarLebDecDistribution 
-  * MatrixvariateDistribution 
-    * MatrixvarContinuousDistribution 
-      * TruncatedMatrixvarContinuousDistribution
-    * MatrixvarDiscreteDistribution
-      * TruncatedMatrixvarDiscreteDistribution
-    * MatrixvarLebDecDistribution 
-  * ConditionalDistribution 
-    * CondContinuousDistribution 
-    * CondDiscreteDistribution 
-    * CondLebDecDistribution 
-  * MixtureDistribution
-    * HuberizedDistribution
+## R6 Classes
+* _Distribution_
+* _UnivariateDistribution_
+* _MultivariateDistribution_
+* _MatrixvariateDistribution_
+* _DiscreteDistribution_
+* _ContinuousDistribution_
+* _MixtureDistribution_
+* _LebDecDistribution_
+* _XVariateTypeDistribution_
+* _ExoticsDecorator_
+* SurvivalDecorator
+* MeasuresDecorator
+* StaticalDecorator
+* ProbFamily
+* XProbFamily
+* ConcreteXVariateTypeDistribution
+* XvTConditionalDistribution
+* SpecifcXvTDistribution
+* _GenericWrapper_  (Decorator)
+* XvTTransformationWrapper (Dec)
+* XvTTruncatedDistributionWrapper (Dec)
+* XvTHuberizedDistributionWrapper (Dec)
 
+## S3 Classes
+* Set
 ## R6 Variables
 
 ### Private Variables
