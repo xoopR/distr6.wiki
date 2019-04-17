@@ -6,7 +6,8 @@ As there are no consistent naming conventions in R we use the following:
 1. lowercase_separated_by_underscores for constants
 1. .lowercase_separated_by_underscores, prefixed with period, for private constants
 
-Implemented distributions are sub-classes of their respective distribution-type. See the Distributions project for a full list.
+Abstract objects are in _italics_. <br>
+Decorators are followed by (D.).
 
 ## R6 Classes
 * _Distribution_
@@ -18,19 +19,19 @@ Implemented distributions are sub-classes of their respective distribution-type.
 * _MixtureDistribution_
 * _LebDecDistribution_
 * _XVariateTypeDistribution_
-* _ExoticsDecorator_
-* SurvivalDecorator
-* MeasuresDecorator
-* StaticalDecorator
+* _ExoticsDecorator_ (D.)
+* SurvivalDecorator (D.)
+* MeasuresDecorator (D.)
+* StaticalDecorator (D.)
 * ProbFamily
 * XProbFamily
 * ConcreteXVariateTypeDistribution
 * XvTConditionalDistribution
 * SpecifcXvTDistribution
-* _GenericWrapper_  (Decorator)
-* XvTTransformationWrapper (Dec)
-* XvTTruncatedDistributionWrapper (Dec)
-* XvTHuberizedDistributionWrapper (Dec)
+* _GenericWrapper_
+* XvTTransformationWrapper
+* XvTTruncatedDistributionWrapper
+* XvTHuberizedDistributionWrapper
 
 ## S3 Classes
 * Set
