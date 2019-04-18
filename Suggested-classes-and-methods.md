@@ -53,9 +53,9 @@ Below are R6 methods/variables, S3 auto-generated via R62S3.
 * .privateproperties: dictionary - See below for more details
 * getTraits(_trait_): function
 * getProperties(_property_): function
-* getParamById(id): function
-* getParamValueById(id): function
-* setParamValueById(id): function
+* getParameters(_id, name_): function - If no arguments given, returns data.table otherwise row
+* getParamValue(_id, name_): function
+* setParamValueById(_id, name_): function
 * print(): function
 * arithmetics(): functions - including convolution
 * rand(n): function
@@ -101,6 +101,8 @@ Below are R6 methods/variables, S3 auto-generated via R62S3.
 * skewness(): function - returns numeric
 * getSkewness(): function - either negative skew, positive skew, symmetric
 * isSymmetric(): function - getSkewness()=="symmetric"
+* isNegativeSkew(): function - getSkewness()=="negative skew"
+* isPositiveSkew(): function - getSkewness()=="positive skew"
 * kurtosis(excess=TRUE): function - returns numeric
 * getKurtosis(): function - either platykurtic, mesokurtic, leptokurtic
 * isPlatykurtic(): function - getKurtosis()=="platykurtic"
