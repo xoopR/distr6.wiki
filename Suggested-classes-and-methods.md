@@ -77,7 +77,7 @@ Below are R6 methods/variables, S3 auto-generated via R62S3.
 * pdf(x, log=FALSE): function
 * cdf(x, log=FALSE, lower.tail=FALSE): function
 * quantile(x, log=FALSE, lower.tail=FALSE): function
-* mean(): function
+* expectation(): function
 * var(): function
 * median(): function
 * mode(which=1): function - which modes to return, anything other than integer returns all where applicable
@@ -87,7 +87,7 @@ Below are R6 methods/variables, S3 auto-generated via R62S3.
 * survival(x,log=FALSE): function
 * hazard(x,log=FALSE): function
 * cumHazard(x,log=FALSE): function
-* survival2Norm(x): function
+* survival2Norm(x,lower,upper): function
 
 ### CoreStatisticsDecorator
 * mgf(x): function
@@ -108,21 +108,21 @@ Below are R6 methods/variables, S3 auto-generated via R62S3.
 * isPlatykurtic(): function - getKurtosis()=="platykurtic"
 * isMesokurtic(): function - getKurtosis()=="mesokurtic"
 * isLeptokurtic(): function  - getKurtosis()=="leptokurtic"
-* kmoment(k): function
+* kthMoment(k): function
 
 ### MeasuresDecorator
-* CvMDist(distr): function - Cramer von Mises
+* cvmDist(distr): function - Cramer von Mises
 * hellingerDist(distr): function
 * kolmogorovDist(distr): function 
 * totalVarDist(distr): function
 * kullbackLeiblerDist(distr): function
 
 ### ExoticStatisticsDecorator
-* cdfantideriv(x): function
-* cdf2Norm(x): function
-* pdf2Norm(x): function
-* logcdf(x): function
-* generalisedintegral: function
+* cdfAntiDeriv(x,lower,upper): function
+* cdf2Norm(x,lower,upper): function
+* pdf2Norm(x,lower,upper): function
+* logCdf(x): function - better accuracy than cdf(log=T)
+* generalisedIntegral(): function
 
 ### GenerationWrapper
 * rToDpq()
@@ -130,13 +130,6 @@ Below are R6 methods/variables, S3 auto-generated via R62S3.
 * p2q()
 * p2d()
 * q2p()
-
-### HelperFunctions
-* assert/check/testDomain(x)
-* assert/check/testSupport(x)
-* assert/check/testType(x)
-* assert/check/testDistrList(x)
-* listDistributions(_properties_, _traits_)
 
 ### ProbFamily
 * L2Deriv: dictionary
@@ -167,10 +160,21 @@ Below are R6 methods/variables, S3 auto-generated via R62S3.
 * range: vector numeric - or 'lower'/'upper'
 * description: character
 
-## S3 Constructors
+## S3 Constructors, Methods & Other Functions
+
+### Constructors
 * ConditionalDistr(distr, distr,...)
 * JointDistr(distr, distr,...)
 * TransformationA(distr,...)
 * truncate(distr, lower, upper)
 * huberize(distr, lower, upper)
 * decompose(distr, lower, upper)
+
+### Dispatch Methods & Other Functions
+* mean(distr) - distr$expectation()
+* operators - +,-,*,[,[<-,...
+* assert/check/testDomain(distr, x)
+* assert/check/testSupport(distr, x)
+* assert/check/testType(distr, x)
+* assert/check/testDistrList(distr, x)
+* listDistributions(_properties_, _traits_)
