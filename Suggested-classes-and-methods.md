@@ -44,13 +44,13 @@ Default values for parameters given after equality sign. <br>
 Below are R6 methods/variables, S3 auto-generated via R62S3.
 
 ### Distribution
-* traits: dictionary
-* properties: dictionary
+* traits: dictionary - See below for more details
+* properties: dictionary - See below for more details
 * name: character
 * short_name: character
 * description: character
-* .parameters: data.table
-* .privateproperties: dictionary
+* .parameters: data.table - See below for more details
+* .privateproperties: dictionary - See below for more details
 * getTraits(_trait_): function
 * getProperties(_property_): function
 * getParamById(id): function
@@ -147,3 +147,28 @@ Below are R6 methods/variables, S3 auto-generated via R62S3.
 * truncate(distr, lower, upper)
 * huberize(distr, lower, upper)
 * decompose(distr, lower, upper)
+
+### Traits - Dictionary containing:
+* valueSupport: character - Continuous/Discrete
+* variateForm: character - Uni/Multi/Matrixvariate
+* Type: set - If given then the two above are calculated automatically
+
+### Properties - Dictionary containing:
+* kurtosis: character - getKurtosis()
+* skewness: character - getSkewness()
+* support: set
+* distrDomain: set
+
+### .privateProperties - Dictionary containing:
+* lattice: list
+
+### Parameters - Data-table containing:
+* id: character
+* name: character
+* value: numeric
+* default: numeric
+* settable: logical - or 'fixed'
+* fittable: logical
+* class: character - numeric/integer, or 'valueSupport'
+* range: vector numeric - or 'lower'/'upper'
+* description: character
