@@ -102,7 +102,7 @@
 
 **Conclusion:** Use wrappers for all of these, so we have access to the original models and can easily overload functions as required. 
 
-## Parameterization:** 
+## Parameterization 
 
 **Issue:** How do we separate different parameterizations of a distribution?
 
