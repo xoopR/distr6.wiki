@@ -140,14 +140,6 @@ Below are R6 methods/variables, S3 auto-generated via R62S3.
 * L2Deriv: dictionary
 * FisherInfo: dictionary
 
-## S3 Constructors
-* ConditionalDistr(distr, distr,...)
-* JointDistr(distr, distr,...)
-* TransformationA(distr,...)
-* truncate(distr, lower, upper)
-* huberize(distr, lower, upper)
-* decompose(distr, lower, upper)
-
 ### Traits - Dictionary containing:
 * valueSupport: character - Continuous/Discrete
 * variateForm: character - Uni/Multi/Matrixvariate
@@ -172,3 +164,11 @@ Below are R6 methods/variables, S3 auto-generated via R62S3.
 * class: character - numeric/integer, or 'valueSupport'
 * range: vector numeric - or 'lower'/'upper'
 * description: character
+
+## S3 Constructors
+* ConditionalDistr(distr, distr,...)
+* JointDistr(distr, distr,...)
+* TransformationA(distr,...)
+* truncate(distr, lower, upper)
+* huberize(distr, lower, upper)
+* decompose(distr, lower, upper)
