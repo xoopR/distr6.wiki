@@ -165,10 +165,10 @@ Below are R6 methods/variables, S3 auto-generated via R62S3.
 * is/assert/check/testSupport(distr, x)
 * is/assert/check/testType(distr, x)
 * is/assert/check/testDistrList(distr, x)
-* is/assert/check/testSymmetric
-* is/assert/check/testNegativeSkew
-* is/assert/check/testPositiveSkew
-* is/assert/check/testNoSkew
-* is/assert/check/testPlatykurtic
-* is/assert/check/testMesokurtic
-* is/assert/check/testLeptokurtic
+* is/assert/check/testSymmetric(distribution)
+* is/assert/check/testNegativeSkew(distribution)
+* is/assert/check/testPositiveSkew(distribution)
+* is/assert/check/testNoSkew(distribution)
+* is/assert/check/testPlatykurtic(distribution)
+* is/assert/check/testMesokurtic(distribution)
+* is/assert/check/testLeptokurtic(distribution)
