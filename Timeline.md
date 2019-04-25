@@ -10,11 +10,11 @@ The below is a rough timeline for the distr6 version 1 release. All dates are ta
 1. - [x] 19th April: Draft 2 UML diagram based on above.
 1. - [x] 19th April: Feasibility sketch for R6. Will design patterns work? e.g. multiple inheritance
 1. - [x] 1st May: Finalise design choices regarding R6 vs S3 and separating methods accordingly
-1. - [ ] 1st May: Final UML diagrams and documentation, publish to Wiki.
-1. - [ ] 1st May: Final user sketches and pre-implementation design documentation
+1. - [x] 1st May: Final UML diagrams and documentation, publish to Wiki.
+1. - [x] 1st May: Final user sketches and pre-implementation design documentation
 1. - [ ] 13th May: Fully implement and test Binomial and Normal distributions
 1. - [ ] 1st June: Scripts for auto bug-testing implemented distributions
-1. - [ ] 1st July: Implement planned univariate, multivariate and matrixvariate distributions
+1. - [ ] 1st July: Implement planned distributions
 1. - [ ] 1st August: Add functionality for truncated distributions
 1. - [ ] 1st August: Add functionality for conditional distributions
 1. - [ ] 1st August: Add functionality for mixing distributions
