@@ -9,6 +9,6 @@ distr6: An R6 upgrade to the distr family of packages
     1. [Suggested Classes and Methods](https://github.com/RaphaelS1/distr6/wiki/Suggested-classes-and-methods)
     1. [Open Design Questions](https://github.com/RaphaelS1/distr6/projects/1)
     1. [Conclusions from Design Questions](https://github.com/RaphaelS1/distr6/wiki/Design-Issues-Summary)
-    1. [UML Diagram](https://raw.githubusercontent.com/wiki/RaphaelS1/distr6/images/uml.png?token=AYc8JolcrjQ_lt96pFLfrGvxPY4ix0lOks5cwDynwA%3D%3D)
+    1. [UML Diagram](https://raw.githubusercontent.com/wiki/RaphaelS1/distr6/images/uml.png?token=AGDTYJWRM4FT7BZQ4ROCTGK4ZKMRM)
 1. [Design Patterns and OOP in R6](https://github.com/RaphaelS1/distr6/wiki/Design-Patterns-and-OOP-in-R6)
 
