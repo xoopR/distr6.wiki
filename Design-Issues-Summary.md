@@ -1,5 +1,35 @@
 # Conclusions from Design Issues
 
+## Wrappers in R6
+
+**Issue:** How should wrappers be implemented given that they are not directly supported?
+
+**Conclusion:** Conventional implementation of wrappers is possible, by hardcoding in the wrapper which functions to access from the wrapped model and which to access from the wrapper. This is done easiest by using a GenericWrapper abstract class.
+
+## Decorators in R6
+
+**Issue:** How should decorators be implemented given that they are not directly supported?
+
+**Conclusion:** A workaround has been found that is similar to wrappers except occurs in object construction. See the [following tests](https://github.com/RaphaelS1/distr6/blob/master/R/tests/decoratorTest.R) for more details.
+
+## Sets
+
+**Issue:** Should we use the 'sets' library in R for symbolic representation of types etc. of distributions?
+
+**Conclusion:** No, whilst this library is good for calculations it doesn't include things like cartesian products and has a poor print/summary interface. Hence we will make our own simple placeholder class for now.
+
+## getters/setters/convention
+
+**Issue:** How to make use of OOP conventions with get/set in R6?
+
+**Conclusion:** Make all variables private with accessor functions but give these functions the same name as the private variables (i.e. without the 'get' prefix). Give all properties and traits their own accessor for easier S3 use.
+
+## Multiple Inheritance
+
+**Issue:** Not supported in R6 without messy workarounds
+
+**Conclusion:** Remove classes for VariateForm (uni/multi/matrix) and ValueSupport (cont/disc). Use patterns not involving inheritance.
+
 ## Method/Variable Naming
 
 **Issue:** How to name methods and variables
