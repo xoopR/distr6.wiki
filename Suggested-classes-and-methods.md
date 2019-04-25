@@ -25,6 +25,7 @@ Decorators are followed by (D.).
 * ConcreteTransformationWrapper
 * TruncatedDistributionWrapper
 * HuberizedDistributionWrapper
+* GenerationWrapper
 
 ## R6 Variables and Methods
 Optional paramaters are in _italics_. <br>
