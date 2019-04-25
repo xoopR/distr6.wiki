@@ -10,33 +10,21 @@ Abstract objects are in _italics_. <br>
 Decorators are followed by (D.).
 
 ## R6 Classes
+* _DistributionFamily_
 * _Distribution_
-* _UnivariateDistribution_
-* _MultivariateDistribution_
-* _MatrixvariateDistribution_
-* _DiscreteDistribution_
-* _ContinuousDistribution_
-* _MixtureDistribution_
-* _LebDecDistribution_
-* _XVariateTypeDistribution_
-* _Decorators_ (D.)
-* Survival (D.)
-* Measures (D.)
+* _Decorator_ (D.)
 * CoreStatistics (D.)
 * ExoticStatistics (D.)
-* ProbFamily
-* XProbFamily
-* ConcreteXVariateTypeDistribution
+* _ProbFamily_
+* ConcreteProbFamily
+* ConcreteDistribution
 * ConditionalDistribution
-* JointDistribution
-* SpecificXvTDistribution
-* _GenericWrapper_
-* TransformationWrapper
-* TransformationAWrapper
-* TransformationBWrapper
+* MixtureDistribution
+* _GenericDistributionWrapper_
+* _TransformationWrapper_
+* ConcreteTransformationWrapper
 * TruncatedDistributionWrapper
 * HuberizedDistributionWrapper
-
 
 ## R6 Variables and Methods
 Optional paramaters are in _italics_. <br>
@@ -51,11 +39,17 @@ Below are R6 methods/variables, S3 auto-generated via R62S3.
 * description: character
 * .parameters: data.table - See below for more details
 * .privateproperties: dictionary - See below for more details
-* getTraits(_trait_): function
+* traits(_trait_): function - traits accessor
+* valueSupport(): function - valueSupport accessor
+* variateForm(): function - variateForm accessor
+* type(): function - type accessor
+* symmetry(): function - accessor
+* support(): function - accessor
+* distrDomain(): function - accessor
 * getProperties(_property_): function
 * getParameters(_id, name_): function - If no arguments given, returns data.table otherwise row
-* getParamValue(_id, name_): function
-* setParamValueById(_id, name_): function
+* getParamValue(_id, name_): function - getParameters(...)[["value"]]
+* setParamValue(_id, name_): function
 * print(): function
 * arithmetics(): functions - including convolution
 * rand(n): function
@@ -69,25 +63,17 @@ Below are R6 methods/variables, S3 auto-generated via R62S3.
 * .makeParameters(list): function - used only in construction
 * .strprint: character
 
-### MultivariateDistribution
-* cov(): function
-* cor(): function
-
-### XvarTDistribution
+### ConcreteDistribution
 * pdf(x, log=FALSE): function
 * cdf(x, log=FALSE, lower.tail=FALSE): function
 * quantile(x, log=FALSE, lower.tail=FALSE): function
 * expectation(): function
 * var(): function
+* cov(): function - var() if univariate
+* cor(): function - NULL if univariate
 * median(): function
 * mode(which=1): function - which modes to return, anything other than integer returns all where applicable
 * new(...): function
-
-### SurvivalDecorator
-* survival(x,log=FALSE): function
-* hazard(x,log=FALSE): function
-* cumHazard(x,log=FALSE): function
-* survival2Norm(x,lower,upper): function
 
 ### CoreStatisticsDecorator
 * mgf(x): function
@@ -99,23 +85,10 @@ Below are R6 methods/variables, S3 auto-generated via R62S3.
 * entropy(base=2): function
 * scale(): function
 * skewness(): function - returns numeric
-* getSkewness(): function - either negative skew, positive skew, symmetric
-* isSymmetric(): function - getSkewness()=="symmetric"
-* isNegativeSkew(): function - getSkewness()=="negative skew"
-* isPositiveSkew(): function - getSkewness()=="positive skew"
+* skewnessType(): function - either negative skew, positive skew, no skew
 * kurtosis(excess=TRUE): function - returns numeric
-* getKurtosis(): function - either platykurtic, mesokurtic, leptokurtic
-* isPlatykurtic(): function - getKurtosis()=="platykurtic"
-* isMesokurtic(): function - getKurtosis()=="mesokurtic"
-* isLeptokurtic(): function  - getKurtosis()=="leptokurtic"
+* kurtosisType(): function - either platykurtic, mesokurtic, leptokurtic
 * kthMoment(k): function
-
-### MeasuresDecorator
-* cvmDist(distr): function - Cramer von Mises
-* hellingerDist(distr): function
-* kolmogorovDist(distr): function 
-* totalVarDist(distr): function
-* kullbackLeiblerDist(distr): function
 
 ### ExoticStatisticsDecorator
 * cdfAntiDeriv(x,lower,upper): function
@@ -123,6 +96,10 @@ Below are R6 methods/variables, S3 auto-generated via R62S3.
 * pdf2Norm(x,lower,upper): function
 * logCdf(x): function - better accuracy than cdf(log=T)
 * generalisedIntegral(): function
+* survival(x,log=FALSE): function
+* hazard(x,log=FALSE): function
+* cumHazard(x,log=FALSE): function
+* survival2Norm(x,lower,upper): function
 
 ### GenerationWrapper
 * rToDpq()
@@ -132,21 +109,21 @@ Below are R6 methods/variables, S3 auto-generated via R62S3.
 * q2p()
 
 ### ProbFamily
-* L2Deriv: dictionary
-* FisherInfo: dictionary
+* L2Deriv: list
+* FisherInfo: list
 
 ### Traits - Dictionary containing:
 * valueSupport: character - Continuous/Discrete
 * variateForm: character - Uni/Multi/Matrixvariate
-* Type: set - If given then the two above are calculated automatically
+* Type: setS3 - If given then the two above are calculated automatically
 
-### Properties - Dictionary containing:
+### Properties - list containing:
 * kurtosis: character - getKurtosis()
 * skewness: character - getSkewness()
-* support: set
-* distrDomain: set
+* support: setS3
+* distrDomain: setS3
 
-### .privateProperties - Dictionary containing:
+### .privateProperties - list containing:
 * lattice: list
 
 ### Parameters - Data-table containing:
@@ -163,18 +140,35 @@ Below are R6 methods/variables, S3 auto-generated via R62S3.
 ## S3 Constructors, Methods & Other Functions
 
 ### Constructors
-* ConditionalDistr(distr, distr,...)
-* JointDistr(distr, distr,...)
+* BinomialDistribution(...) (etc.)
+* Distribution(...)
+* ConditionalDistribution(distr, distr,...)
+* JointDistribution(distr, distr,...)
+* MixtureDistribution(distr, distr,...)
 * TransformationA(distr,...)
 * truncate(distr, lower, upper)
 * huberize(distr, lower, upper)
 * decompose(distr, lower, upper)
 
+### Measures
+* cvmDist(distr, distr): function - Cramer von Mises
+* hellingerDist(distr, distr): function
+* kolmogorovDist(distr, distr): function 
+* totalVarDist(distr, distr): function
+* kullbackLeiblerDist(distr, distr): function
+
 ### Dispatch Methods & Other Functions
 * mean(distr) - distr$expectation()
 * operators - +,-,*,[,[<-,...
-* assert/check/testDomain(distr, x)
-* assert/check/testSupport(distr, x)
-* assert/check/testType(distr, x)
-* assert/check/testDistrList(distr, x)
 * listDistributions(_properties_, _traits_)
+* is/assert/check/testDomain(distr, x)
+* is/assert/check/testSupport(distr, x)
+* is/assert/check/testType(distr, x)
+* is/assert/check/testDistrList(distr, x)
+* is/assert/check/testSymmetric
+* is/assert/check/testNegativeSkew
+* is/assert/check/testPositiveSkew
+* is/assert/check/testNoSkew
+* is/assert/check/testPlatykurtic
+* is/assert/check/testMesokurtic
+* is/assert/check/testLeptokurtic
