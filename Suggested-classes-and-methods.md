@@ -49,7 +49,7 @@ Below are R6 methods/variables, S3 auto-generated via R62S3.
 * distrDomain(): function - accessor
 * getProperties(_property_): function
 * getParameters(_id, name_): function - If no arguments given, returns data.table otherwise row
-* getParamValue(_id, name_): function - getParameters(...)[["value"]]
+* getParamValue(_id, name_): function - `getParameters(...)[["value"]]`
 * setParamValue(_id, name_): function
 * print(): function
 * arithmetics(): functions - including convolution
