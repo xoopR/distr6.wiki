@@ -1,5 +1,3 @@
-# Conclusions from Design Issues
-
 ## Wrappers in R6
 
 **Issue:** How should wrappers be implemented given that they are not directly supported?
