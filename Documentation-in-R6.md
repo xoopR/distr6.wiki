@@ -38,7 +38,7 @@ SetInterval$set("public","lower",function(){})
 
 ***
 
-# Documenting Inheritance
+### Documenting Inheritance
 
 Inheritance is made easy with the tags `@InheritSection` and `@InheritParams`.
 
@@ -64,4 +64,24 @@ NULL
 #' @export
 Set <- R6::R6Class("Set", inherit = SetInterval)
 Set$set("public","initialize",function(...){})
+````
+
+***
+
+### Documenting Many Leaves
+Finally, to document multiple classes that all inherit from the same parent class and share a similar structure, we do this using the `@rdname` tag. For example for two special type mathematical sets, inheriting from `SpecialSet`
+````R
+#' @rdname SpecialSet
+#' @usage naturals$new(dim = 1)
+naturals <- R6::R6Class("naturals",inherit = SpecialSet)
+naturals$set("public", "initialize", function(dim = 1){
+  super$initialize(dim, lower = 0, type = "[)")
+})
+
+#' @rdname SpecialSet
+#' @usage posNaturals$new(dim = 1)
+posNaturals <- R6::R6Class("posNaturals",inherit = SpecialSet)
+posNaturals$set("public", "initialize", function(dim = 1){
+  super$initialize(dim, lower = 1e-09, type = "[)")
+})
 ````
