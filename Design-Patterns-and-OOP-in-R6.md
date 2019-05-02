@@ -1,5 +1,3 @@
-# Design Patterns and OOP in R6
-
 The purpose of this page is to document our R6 snippets and workarounds used for common design patterns and other OOP methods. If this is large and detailed enough, it will be transferred to a new repository, focusing on clean write-ups of design patterns in R6. Below we give the common name to the method, description, our workaround/implementation and where possible a code snippet. We refer to Design Patterns: Elements of Reusable Object-Oriented Software (Gamma et al., 1994) for full details of these patterns.
 
 ***
