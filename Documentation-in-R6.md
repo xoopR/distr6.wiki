@@ -2,37 +2,41 @@ There are currently no standard best practices for documentation in R6 and it is
 
 We use a reduced version of the Sets R6 object for example. Each class definition is written in a separate R script with the filenames in the form "ParentClassName_ClassName.R".
 
+Edit: After consideration and exploration of common documentation pages (in particular dnorm) I have edited this style so that it uses more standard fields @param, @return, etc. at the loss of inheriting sections. I believe a more familiar and shorter page with links to parent classes, is easier to follow than listing all inherited methods.
+
 ***
 
 ### Documenting Class Generators
 
-For R6 class generators, docstrings are written for a NULL object with the `@name` field given as the name of the class generator to document, in this case "SetInterval". Specifying `@return` avoids errors in not specifying `@value`. We use `@param` to specify arguments to the constructor.
+For R6 class generators, docstrings are written for a NULL object with the `@name` field given as the name of the class generator to document, in this case "SetInterval". Each public method has its own `@return`, `@name` and `@usage` but all share the same `@rdname` which references the class. We use `@param` to specify arguments to the constructor and to public methods (they are specified at the beginning and not for each method individually to avoid overlap).
 
 ````R
 #' @title R6 Generalised Class for Symbolic Sets and Intervals
 #'
 #' @description The parent class to sets and intervals in R6.
-#' @return An R6 object of class SetInterval.
 #' @name SetInterval
 #'
-#' @usage \code{SetInterval$new(symbol, type, lower, upper, dimension)}
+#' @usage SetInterval$new(symbol, type, lower, upper, dimension)
+#' @return \code{SetInterval$new} constructs an R6 object of class SetInterval.
 #'
-#' @param \code{symbol} string representation of set/interval.
-#' @param \code{type} string for interval type, one of (), (], [), []
-#' @param \code{lower} numeric lower limit of set/interval
-#' @param \code{upper} numeric upper limit of set/interval
-#' @param \code{dimension} numeric dimension of set/interval
+#' @param symbol string representation of set/interval.
+#' @param type string for interval type, one of (), (], [), []
+#' @param lower numeric lower limit of set/interval
+#' @param upper numeric upper limit of set/interval
+#' @param dimension numeric dimension of set/interval
 #'
-#' @section Methods:
-#'
-#' \code{$lower()} Get lower limit of set/interval
-#'
+#' @seealso \code{\link{Set}} for R6 set objects and \code{\link{Interval}} for R6 interval objects.
 NULL
 
 
 #' @export
 SetInterval <- R6::R6Class("SetInterval")
 SetInterval$set("public","initialize",function(symbol, type, lower, upper, dimension){})
+
+#' @rdname SetInterval
+#' @name lower
+#' @usage $lower()
+#' @return \code{lower} gets lower limit of set/interval
 SetInterval$set("public","lower",function(){})
 ````
 
@@ -40,30 +44,15 @@ SetInterval$set("public","lower",function(){})
 
 ### Documenting Inheritance
 
-Inheritance is made easy with the tags `@InheritSection` and `@InheritParams`.
+We do not directly inherit methods in documentation but instead link to the parent class, e.g.:
 
 ````R
-#' @title Symbolic Set Object
+#' @title Symbolic Interval Object
 #'
-#' @description An R6 set object for symbolic representation of mathematical sets.
-#' @return An R6 object of class set.
-#' @name set
+.......
 #'
-#' @usage \code{Set$new(...)}
-#'
-#' @param \code{...} objects of any type to pass as set elements.
-#'
-#' @inheritSection SetInterval Methods
-#'
-#' @details All arguments passed to the constructor are elements in the set. See
-#'   \code{\link{SetInterval}} for inherited methods and variables.
-#'
-#' @seealso The parent class \code{\link{SetInterval}}.
+#' @seealso The parent class \code{\link{SetInterval}} for a full list of inherited methods and variables.
 NULL
-
-#' @export
-Set <- R6::R6Class("Set", inherit = SetInterval)
-Set$set("public","initialize",function(...){})
 ````
 
 ***
@@ -74,14 +63,10 @@ Finally, to document multiple classes that all inherit from the same parent clas
 #' @rdname SpecialSet
 #' @usage naturals$new(dim = 1)
 naturals <- R6::R6Class("naturals",inherit = SpecialSet)
-naturals$set("public", "initialize", function(dim = 1){
-  super$initialize(dim, lower = 0, type = "[)")
-})
+naturals$set("public", "initialize", function(dim = 1){})
 
 #' @rdname SpecialSet
 #' @usage posNaturals$new(dim = 1)
 posNaturals <- R6::R6Class("posNaturals",inherit = SpecialSet)
-posNaturals$set("public", "initialize", function(dim = 1){
-  super$initialize(dim, lower = 1e-09, type = "[)")
-})
+posNaturals$set("public", "initialize", function(dim = 1){})
 ````
