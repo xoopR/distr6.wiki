@@ -4,6 +4,8 @@ We use a reduced version of the Sets R6 object for example. Each class definitio
 
 Edit: After consideration and exploration of common documentation pages (in particular dnorm) I have edited this style so that it uses more standard fields @param, @return, etc. at the loss of inheriting sections. I believe a more familiar and shorter page with links to parent classes, is easier to follow than listing all inherited methods.
 
+Edit 2: Getting documentation to pass Travis checks is virtually impossible with R6. Hence we have to rely on a custom 'usage' section.
+
 ***
 
 ### Documenting Class Generators
@@ -16,7 +18,7 @@ For R6 class generators, docstrings are written for a NULL object with the `@nam
 #' @description The parent class to sets and intervals in R6.
 #' @name SetInterval
 #'
-#' @usage SetInterval$new(symbol, type, lower, upper, dimension)
+#' @section Usage: SetInterval$new(symbol, type, lower, upper, dimension)
 #' @return \code{SetInterval$new} constructs an R6 object of class SetInterval.
 #'
 #' @param symbol string representation of set/interval.
@@ -25,7 +27,12 @@ For R6 class generators, docstrings are written for a NULL object with the `@nam
 #' @param upper numeric upper limit of set/interval
 #' @param dimension numeric dimension of set/interval
 #'
+#' @details Whilst this is not an abstract class, direct construction is generally not advised.
+#'   Construction should instead be called on 'Set' or 'Interval'
+#'
 #' @seealso \code{\link{Set}} for R6 set objects and \code{\link{Interval}} for R6 interval objects.
+
+#' @export
 NULL
 
 
@@ -35,7 +42,7 @@ SetInterval$set("public","initialize",function(symbol, type, lower, upper, dimen
 
 #' @rdname SetInterval
 #' @name lower
-#' @usage $lower()
+#' @section Usage: $lower()
 #' @return \code{lower} gets lower limit of set/interval
 SetInterval$set("public","lower",function(){})
 ````
@@ -61,12 +68,12 @@ NULL
 Finally, to document multiple classes that all inherit from the same parent class and share a similar structure, we do this using the `@rdname` tag. For example for two special type mathematical sets, inheriting from `SpecialSet`
 ````R
 #' @rdname SpecialSet
-#' @usage naturals$new(dim = 1)
+#' @section Usage: naturals$new(dim = 1)
 naturals <- R6::R6Class("naturals",inherit = SpecialSet)
 naturals$set("public", "initialize", function(dim = 1){})
 
 #' @rdname SpecialSet
-#' @usage posNaturals$new(dim = 1)
+#' @section Usage: posNaturals$new(dim = 1)
 posNaturals <- R6::R6Class("posNaturals",inherit = SpecialSet)
 posNaturals$set("public", "initialize", function(dim = 1){})
 ````
