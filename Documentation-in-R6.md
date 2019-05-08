@@ -1,79 +1,168 @@
 There are currently no standard best practices for documentation in R6 and it is not supported directly by roxygen documentation. This page will document the practices that we use for consistency, but we welcome feedback and discussion about whether these are the 'best' practices for R6 documentation.
 
-We use a reduced version of the Sets R6 object for example. Each class definition is written in a separate R script with the filenames in the form "ParentClassName_ClassName.R".
+We use a reduced version of the Distributions R6 object for example. Each class definition is written in a separate R script with the filenames in the form "ParentClassName_ClassName.R".
 
 Edit: After consideration and exploration of common documentation pages (in particular dnorm) I have edited this style so that it uses more standard fields @param, @return, etc. at the loss of inheriting sections. I believe a more familiar and shorter page with links to parent classes, is easier to follow than listing all inherited methods.
 
 Edit 2: Getting documentation to pass Travis checks is virtually impossible with R6. Hence we have to rely on a custom 'usage' section.
 
+Edit 3: Finally, after looking through more R6 examples, I think I have come up with a final and more concise method for all documentation. With only `@title, @description, @name, @format, @seealso` used as standard, everything as custom.
 ***
 
-### Documenting Class Generators
+## Custom Sections
 
-For R6 class generators, docstrings are written for a NULL object with the `@name` field given as the name of the class generator to document, in this case "SetInterval". Each public method has its own `@return`, `@name` and `@usage` but all share the same `@rdname` which references the class. We use `@param` to specify arguments to the constructor and to public methods (they are specified at the beginning and not for each method individually to avoid overlap).
+We document all R6 classes using the following Roxygen tags:
 
+* @title - Documentation title, short and descriptive of class. Title Case.
+* @name - Name of class
+* @description - Description of class
+* @format -  "An \code{\link[R6]{R6}} object."
+* @section Construction: - Initialize method, includes parameters and defaults.
+* @section Constructor Arguments: - Tabular. Describes arguments to constructors, including type.
+* @section Accessor Methods: - Tabular. Lists all public accessor methods, brief description and return type.
+* @section Maths/Stats Methods: - Tabular. Lists all mathematical/statistical methods (e.g. exp/var), brief description.
+* @section Other Methods: - Tabular. Lists all other methods, brief description and return type.
+* @section Representation Methods: - Tabular. Lists all representation methods (e.g. print/summary), brief description and return type
+* @details - Details of class. Can be split into sections "@section Constructor Details:" and "@section Public Method Details:" but only if strictly necessary.
+* @seealso - Referencing other classes
+
+
+## Example
 ````R
-#' @title R6 Generalised Class for Symbolic Sets and Intervals
+#-------------------------------------------------------------
+# Distribution R6Class Definition
+#-------------------------------------------------------------
+#' @title Generalised Distribution Object
 #'
-#' @description The parent class to sets and intervals in R6.
-#' @name SetInterval
+#' @description A generalised distribution object for defining custom probability distributions
+#'   as well as serving as the parent class to specific, familiar distributions. Common
+#'   mathematical and statistical methods for distributions are defined here with approximate numerical
+#'   calculations (as opposed to analytical results).
 #'
-#' @section Usage: SetInterval$new(symbol, type, lower, upper, dimension)
-#' @return \code{SetInterval$new} constructs an R6 object of class SetInterval.
+#
+#' @name Distribution
 #'
-#' @param symbol string representation of set/interval.
-#' @param type string for interval type, one of (), (], [), []
-#' @param lower numeric lower limit of set/interval
-#' @param upper numeric upper limit of set/interval
-#' @param dimension numeric dimension of set/interval
+#' @section Constructor Arguments:
+#' \tabular{lll}{
+#' \strong{Argument} \tab \strong{Type} \tab \strong{Details} \cr
+#' \code{name} \tab character \tab Full name of distribution. \cr
+#' \code{short_name} \tab character \tab Short name to identify distribution. \cr
+#' \code{type} \tab SetInterval \tab Scientific type. \cr
+#' \code{support} \tab SetInterval \tab Distribution support. See Details. \cr
+#' \code{distrDomain} \tab SetInterval \tab Distribution domain See Details. \cr
+#' \code{symmetric} \tab logical \tab Is distribution symmetric? \cr
+#' \code{pdf} \tab function \tab See Details. \cr
+#' \code{cdf} \tab function \tab See Details. \cr
+#' \code{quantile} \tab function \tab See Details. \cr
+#' \code{rand} \tab function \tab See Details. \cr
+#' \code{parameters} \tab ParameterSet \tab See Details. \cr
+#' \code{paramValues} \tab list \tab See Details. \cr
+#' \code{decorators} \tab list \tab R6 decorators to add in construction. \cr
+#' \code{valueSupport} \tab character \tab continuous, discrete, mixture. See Details. \cr
+#' \code{variateForm} \tab character \tab univariate, multivariate, matrixvariate. See Details. \cr
+#' \code{description} \tab character \tab short description of distribution.
+#' }
 #'
-#' @details Whilst this is not an abstract class, direct construction is generally not advised.
-#'   Construction should instead be called on 'Set' or 'Interval'
+#' @section Constructor Details: The primary purpose of the Distribution object is to serve as the parent class
+#'   to all other distributions, therefore all methods are approximate numeric calculations
+#'   and the user may prefer to utilise decorators to improve accuracy.
 #'
-#' @seealso \code{\link{Set}} for R6 set objects and \code{\link{Interval}} for R6 interval objects.
+#'   \code{type}, \code{support} and \code{distrDomain} should be given as an R6 SetInterval
+#'   object. If none are supplied then the set of Reals is taken to be the type, support and domain
+#'   of the distribution. If only \code{type} is supplied then this is taken to also be the support
+#'   and domain.
+#'
+#'   By default, missing \code{pdf}, \code{cdf} and \code{quantile} are not automatically imputed.
+#'   Use the imputation wrappers (see below) to generate these with a selected method.
+#'   The \code{rand} function is automatically generated depending on which of the above are supplied.
+#'   The generation for this is performed according to the hierarchy: quantile -> rand, cdf -> rand, pdf -> rand.
+#'
+#'   \code{parameters} should be supplied as a ParameterSet. The distribution parameterisation
+#'   is taken to be whichever parameters are flagged as 'settable', any others in the ParameterSet
+#'   are automatically updated by a given function. \code{paramValues} is an optional list giving the
+#'   values to set the parameters (if not default or given in the ParameterSet.
+#'
+#'   \code{decorators} is a list of decorators (R6 environments not strings) to decorate the
+#'   Distribution with in construction. Decorators can also be added after construction. See
+#'   \code{\link{DistributionDecorator}} for more details.
+#'
+#'   \code{valueSupport} should be one of continuous/discrete/mixture if supplied.
+#'   \code{variateForm} should be one of univariate/multivariate/matrixvariate if supplied.
+#'   If not given these are automatically filled from \code{type} and \code{support}.
+#'
+#' @section Accessor Methods:
+#'  \tabular{lrr}{
+#'   \strong{Method} \tab \strong{Return Type} \tab \strong{Details} \cr
+#'   \code{name()} \tab character \cr
+#'   \code{short_name()} \tab character \cr
+#'   \code{description()} \tab character \cr
+#'   \code{decorators()} \tab character \cr
+#'   \code{traits()} \tab list \cr
+#'   \code{valueSupport()} \tab character \cr
+#'   \code{variateForm()} \tab character \cr
+#'   \code{type()} \tab Set \tab \code{\link{Set}} \cr
+#'   \code{properties()} \tab list \cr
+#'   \code{support()} \tab Set \tab \code{\link{Set}} \cr
+#'   \code{distrDomain()} \tab Set \tab \code{\link{Set}} \cr
+#'   \code{symmetry()} \tab character \cr
+#'   \code{parameters(id,as.df = FALSE)} \tab ParameterSet or data.frame \tab \code{\link{ParameterSet}} \cr
+#'   \code{getParameterValue(id)} \tab numeric \tab \code{\link{ParameterSet}} \cr
+#'   \code{sup()} \tab numeric \tab supremum of distribution \cr
+#'   \code{inf()} \tab numeric \tab infimum of distribution \cr
+#'   }
+#'
+#' @section Math/Stats Methods:
+#'  \tabular{ll}{
+#'   \strong{Method} \tab \strong{Details} \cr
+#'   \code{pdf(x, log = F)} \tab Evaluate density/mass at x \cr
+#'   \code{cdf(q, lower.tail = T, log.p = F)} \tab Evaluate distribution function at q.\cr
+#'   \code{quantile(p, lower.tail = T, log.p = F)} \tab Evaluate quantile function at p \cr
+#'   \code{rand(n)} \tab Simulate n draws from distribution \cr
+#'   \code{expectation(trafo)} \tab Calculate expectation \cr
+#'   \code{var()} \tab Calculate variance \cr
+#'   \code{sd()} \tab Calculate standard deviation \cr
+#'   \code{cov()} \tab Calculate covariance. See Details \cr
+#'   \code{cor()} \tab Calculate correlation. See Details \cr
+#'   \code{median()} \tab Calculate median \cr
+#'   \code{mode(which = 1)} \tab Calculate mode. See Details \cr
+#'  }
+#'
+#' @section Other Methods:
+#'  \tabular{lrr}{
+#'   \strong{Method} \tab \strong{Input -> Output} \tab \strong{Details} \cr
+#'   \code{setParameterValue(lst)} \tab list -> invisible(self) \tab Set parameter value. See \code{\link{ParameterSet}}. \cr
+#'   \code{liesInSupport(x, all = TRUE)} \tab numeric x logical -> logical \tab Does x lie in the support of distribution? See Details. \cr
+#'   \code{liesInType(x)} \tab numeric -> logical \tab Does x lie in the type of distribution? \cr
+#'   \code{liesInDistrDomain(x)} \tab numeric -> logical \tab Does x lie in the domain of distribution? \cr
+#' }
+#'
+#' @section Representation Methods:
+#' \tabular{ll}{
+#'   \strong{Method} \tab \strong{Details} \cr
+#'   \code{strprint()} \tab Character representation of print \cr
+#'   \code{print()} \tab Print method \cr
+#'   \code{summary(full = T)} \tab Summary method \cr
+#'   \code{plot()} \tab Plotting method \cr
+#'   \code{qqplot()} \tab QQ-Plots \cr
+#' }
+#'
+#'
+#' @section Public Methods Details:
+#' \code{cov} defaults to \code{var} for univariate distributions and \code{cor} returns NULL.
+#' \code{mode} returns by default the first mode of the distribution where applicable, otherwise a specified
+#' integer or all.
+#'
+#' If \code{liesInSupport(x, all = TRUE)} then returns TRUE only if every numeric in vector \code{x} lies
+#' in the support of the distribution, otherwise returns a vector of logicals.
+#'
+#'
+#' @seealso See \code{\link{SetInterval}} and \code{\link{SpecialSet}} for details on Sets and
+#' Intervals. See \code{\link{ParameterSet}} for parameter details. See
+#' \code{\link{DistributionDecorator}} for Decorator details. See \code{\link[stats]{Binomial}} for
+#' details on the arguments to \code{pdf}/\code{cdf}/\code{quantile}/\code{rand}.
+NULL
+#-------------------------------------------------------------
 
 #' @export
-NULL
-
-
-#' @export
-SetInterval <- R6::R6Class("SetInterval")
-SetInterval$set("public","initialize",function(symbol, type, lower, upper, dimension){})
-
-#' @rdname SetInterval
-#' @name lower
-#' @section Usage: $lower()
-#' @return \code{lower} gets lower limit of set/interval
-SetInterval$set("public","lower",function(){})
-````
-
-***
-
-### Documenting Inheritance
-
-We do not directly inherit methods in documentation but instead link to the parent class, e.g.:
-
-````R
-#' @title Symbolic Interval Object
-#'
-.......
-#'
-#' @seealso The parent class \code{\link{SetInterval}} for a full list of inherited methods and variables.
-NULL
-````
-
-***
-
-### Documenting Many Leaves
-Finally, to document multiple classes that all inherit from the same parent class and share a similar structure, we do this using the `@rdname` tag. For example for two special type mathematical sets, inheriting from `SpecialSet`
-````R
-#' @rdname SpecialSet
-#' @section Usage: naturals$new(dim = 1)
-naturals <- R6::R6Class("naturals",inherit = SpecialSet)
-naturals$set("public", "initialize", function(dim = 1){})
-
-#' @rdname SpecialSet
-#' @section Usage: posNaturals$new(dim = 1)
-posNaturals <- R6::R6Class("posNaturals",inherit = SpecialSet)
-posNaturals$set("public", "initialize", function(dim = 1){})
+Distribution <- R6::R6Class("Distribution", lock_objects = FALSE)
 ````
