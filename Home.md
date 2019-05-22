@@ -1,4 +1,4 @@
-distr6: An R6 upgrade to the distr family of packages
+This wiki is used to document future plans and design choices for distr6, see https://raphaels1.github.io/distr6/ for details and documentation about implemented methods and discussions about OOP in R6.
 
 ***
 
