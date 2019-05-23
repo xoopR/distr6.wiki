@@ -8,24 +8,25 @@ As there are no consistent naming conventions in R we use the following:
 
 Abstract objects are in _italics_. <br>
 Decorators are followed by (D.).
+Classes/with methods in ~strikethrough~ are implemented, [see here](https://raphaels1.github.io/distr6/articles/api_lifecycle.html)
 
 ## R6 Classes
 * _DistributionFamily_
-* _Distribution_
-* _Decorator_ (D.)
-* CoreStatistics (D.)
-* ExoticStatistics (D.)
+* ~Distribution~
+* ~_Decorator_ (D.)~
+* ~CoreStatistics (D.)~
+* ~ExoticStatistics (D.)~
 * _ProbFamily_
 * ConcreteProbFamily
-* ConcreteDistribution
 * ConditionalDistribution
-* MixtureDistribution
-* _GenericDistributionWrapper_
+* ~MixtureDistribution~
+* ~_GenericDistributionWrapper_~
 * _TransformationWrapper_
 * ConcreteTransformationWrapper
-* TruncatedDistributionWrapper
-* HuberizedDistributionWrapper
-* GenerationWrapper
+* ~TruncatedDistributionWrapper~
+* ~HuberizedDistributionWrapper~
+* ~FunctionImputationWrapper~
+* ~ParameterSets~
 
 ## R6 Variables and Methods
 Optional paramaters are in _italics_. <br>
@@ -33,48 +34,35 @@ Default values for parameters given after equality sign. <br>
 Below are R6 methods/variables, S3 auto-generated via R62S3.
 
 ### Distribution
-* traits: dictionary - See below for more details
-* properties: dictionary - See below for more details
-* name: character
-* short_name: character
-* description: character
-* .parameters: data.table - See below for more details
-* .privateproperties: dictionary - See below for more details
-* traits(_trait_): function - traits accessor
-* valueSupport(): function - valueSupport accessor
-* variateForm(): function - variateForm accessor
-* type(): function - type accessor
-* symmetry(): function - accessor
-* support(): function - accessor
-* distrDomain(): function - accessor
-* getProperties(_property_): function
-* getParameters(_id, name_): function - If no arguments given, returns data.table otherwise row
-* getParamValue(_id, name_): function - `getParameters(...)[["value"]]`
-* setParamValue(_id, name_): function
-* print(): function
+* ~traits: list~
+* ~properties: lise~
+* ~name: character~
+* ~short_name: character~
+* ~description: character~
+* ~.parameters: ParameterSet~
+* ~valueSupport(): function~ 
+* ~variateForm(): function~ 
+* ~type(): function~ 
+* ~symmetry(): function~ 
+* ~support(): function~ 
+* ~distrDomain(): function~
+* ~parameters(_id_): function~
+* ~setParamValue(_id, name_): function~
+* ~print(): function~
 * arithmetics(): functions - including convolution
-* rand(n): function
-* liesInSupport(x): function
-* max(): function - of support
-* min(): function - of support
-* summary(full = TRUE): function
-* sd(): function - generalised to `sqrt(var())`
-* plot(...): function
-* qqplot(...): function
-* .makeParameters(list): function - used only in construction
-* .strprint: character
-
-### ConcreteDistribution
-* pdf(x, log=FALSE): function
-* cdf(x, log=FALSE, lower.tail=FALSE): function
-* quantile(x, log=FALSE, lower.tail=FALSE): function
-* expectation(): function
-* var(): function
-* cov(): function - var() if univariate
-* cor(): function - NULL if univariate
-* median(): function
-* mode(which=1): function - which modes to return, anything other than integer returns all where applicable
-* new(...): function
+* ~liesInSupport(x): function~
+* ~max(): function - of support~
+* ~min(): function - of support~
+* ~summary(full = TRUE): function~
+* ~sd(): function - generalised to `sqrt(var())`~
+* ~plot(...): function~
+* ~qqplot(...): function~
+* ~median(): function~
+* ~pdf(x, log=FALSE): function~
+* ~cdf(x, log=FALSE, lower.tail=FALSE): function~
+* ~quantile(x, log=FALSE, lower.tail=FALSE): function~
+* ~rand(n): function)~
+* ~new(...): function~
 
 ### CoreStatisticsDecorator
 * mgf(x): function
@@ -127,28 +115,16 @@ Below are R6 methods/variables, S3 auto-generated via R62S3.
 ### .privateProperties - list containing:
 * lattice: list
 
-### Parameters - Data-table containing:
-* id: character
-* name: character
-* value: numeric
-* default: numeric
-* settable: logical - or 'fixed'
-* fittable: logical
-* class: character - numeric/integer, or 'valueSupport'
-* range: vector numeric - or 'lower'/'upper'
-* description: character
-
 ## S3 Constructors, Methods & Other Functions
 
 ### Constructors
-* BinomialDistribution(...) (etc.)
-* Distribution(...)
+* ~Distribution(...)~
 * ConditionalDistribution(distr, distr,...)
-* JointDistribution(distr, distr,...)
-* MixtureDistribution(distr, distr,...)
+* ~JointDistribution(distr, distr,...)~
+* ~MixtureDistribution(distr, distr,...)~
 * TransformationA(distr,...)
-* truncate(distr, lower, upper)
-* huberize(distr, lower, upper)
+* ~truncate(distr, lower, upper)~
+* ~huberize(distr, lower, upper)~
 * decompose(distr, lower, upper)
 
 ### Measures
@@ -161,15 +137,7 @@ Below are R6 methods/variables, S3 auto-generated via R62S3.
 ### Dispatch Methods & Other Functions
 * mean(distr) - distr$expectation()
 * operators - +,-,*,[,[<-,...
-* listDistributions(_properties_, _traits_)
-* is/assert/check/testDomain(distr, x)
-* is/assert/check/testSupport(distr, x)
-* is/assert/check/testType(distr, x)
-* is/assert/check/testDistrList(distr, x)
-* is/assert/check/testSymmetric(distribution)
-* is/assert/check/testNegativeSkew(distribution)
-* is/assert/check/testPositiveSkew(distribution)
-* is/assert/check/testNoSkew(distribution)
-* is/assert/check/testPlatykurtic(distribution)
-* is/assert/check/testMesokurtic(distribution)
-* is/assert/check/testLeptokurtic(distribution)
+* ~listDistributions(_properties_, _traits_)~
+* ~listDecorators~
+* ~listSpecialSets~
+* ~assertions~
