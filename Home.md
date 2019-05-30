@@ -8,4 +8,4 @@ This wiki is used to document future plans and design choices for distr6, see ht
     1. [Suggested Classes and Methods](https://github.com/RaphaelS1/distr6/wiki/Suggested-classes-and-methods)
     1. [Open Design Questions](https://github.com/RaphaelS1/distr6/projects/1)
     1. [Conclusions from Design Questions](https://github.com/RaphaelS1/distr6/wiki/Design-Issues-Summary)
-    1. [UML Diagram](https://raw.githubusercontent.com/wiki/RaphaelS1/distr6/images/uml.png?token=AGDTYJRH7R2ELLW6PLYIANC44L2CA)
+    1. [UML Diagram](https://raw.githubusercontent.com/wiki/RaphaelS1/distr6/images/uml.png?token=AGDTYJVMREHFWUB7FHTB26K47D4B6)
