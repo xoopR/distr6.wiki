@@ -13,8 +13,8 @@ The below is a rough timeline for the distr6 version 1 release. All dates are ta
 1. - [x] 1st May: Final UML diagrams and documentation, publish to Wiki.
 1. - [x] 1st May: Final user sketches and pre-implementation design documentation
 1. - [x] 13th May: Fully implement and test Binomial and Normal distributions
-1. - [ ] 1st June: Complete framework including Distributions, Wrappers, Decorators
-1. - [ ] 1st June: Git branches, Travis CI, automated testing
+1. - [x] 1st June: Complete framework including Distributions, Wrappers, Decorators
+1. - [x] 1st June: Git branches, Travis CI, automated testing
 1. - [ ] 1st July: Implement planned distributions
 1. - [ ] 1st August: Add functionality for truncated distributions
 1. - [ ] 1st August: Add functionality for conditional distributions
