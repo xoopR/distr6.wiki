@@ -16,9 +16,7 @@ The below is a rough timeline for the distr6 version 1 release. All dates are ta
 1. - [x] 1st June: Complete framework including Distributions, Wrappers, Decorators
 1. - [x] 1st June: Git branches, Travis CI, automated testing
 1. - [ ] 1st July: Implement planned distributions
-1. - [ ] 1st August: Add functionality for truncated distributions
-1. - [ ] 1st August: Add functionality for conditional distributions
-1. - [ ] 1st August: Add functionality for mixing distributions
+1. - [ ] 1st July: Add functionality for conditional distributions
 1. - [ ] August: Bug testing
 1. - [ ] August: Write up documentation for CRAN publication 
 1. - [ ] 1st September: Publish V1 to CRAN
