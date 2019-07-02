@@ -8,6 +8,6 @@ This wiki is used to collect technical distr6 documents including design decisio
     1. [Conclusions from Design Questions](https://github.com/alan-turing-institute/distr6/wiki/Design-Issues-Summary)
     1. [UML Diagram](https://raw.githubusercontent.com/wiki/alan-turing-institute/distr6/images/uml.png?token=AGDTYJVMREHFWUB7FHTB26K47D4B6)
 2. Contributor Guidelines
-    1. File, Class and Method Naming Conventions(https://github.com/alan-turing-institute/distr6/wiki/naming-conventions)
+    1. [File, Class and Method Naming Conventions](https://github.com/alan-turing-institute/distr6/wiki/File,-Class-and-Method-Naming-Conventions)
     1. [Unit tests](https://github.com/alan-turing-institute/distr6/wiki/unit-tests)
     1. [Code of conduct](https://github.com/alan-turing-institute/distr6/blob/master/CODE_OF_CONDUCT.md)
