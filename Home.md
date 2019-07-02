@@ -11,3 +11,5 @@ This wiki is used to collect technical distr6 documents including design decisio
     1. [File, Class and Method Naming Conventions](https://github.com/alan-turing-institute/distr6/wiki/File,-Class-and-Method-Naming-Conventions)
     1. [Unit tests](https://github.com/alan-turing-institute/distr6/wiki/unit-tests)
     1. [Code of conduct](https://github.com/alan-turing-institute/distr6/blob/master/CODE_OF_CONDUCT.md)
+    1. [Documentation in distr6](https://alan-turing-institute.github.io/distr6/articles/webs/documentation_in_r6.html)
+    1. [Analytic and Numeric Methods](https://alan-turing-institute.github.io/distr6/articles/webs/analytic_and_numeric_methods.html)
